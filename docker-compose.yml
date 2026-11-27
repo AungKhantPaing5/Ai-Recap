@@ -1,0 +1,22 @@
+services:
+  recapai-fullstack:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: recapai-myanmar
+    ports:
+      - "1000:1000"
+    environment:
+      - NODE_ENV=production
+      - PORT=1000
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-2.5-flash}
+      - DATA_DIR=/app/data
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "-", "http://localhost:1000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
