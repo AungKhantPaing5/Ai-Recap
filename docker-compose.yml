@@ -10,7 +10,7 @@ services:
       - NODE_ENV=production
       - PORT=1000
       - GEMINI_API_KEY=${GEMINI_API_KEY:-}
-      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-2.5-flash}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-3.8-flash}
       - DATA_DIR=/app/data
     volumes:
       - ./data:/app/data
